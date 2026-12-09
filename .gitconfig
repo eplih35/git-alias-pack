@@ -1,0 +1,13 @@
+# Shared settings for the git alias pack.
+[include]
+	path = git/aliases.gitconfig
+[core]
+	editor = vi
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[push]
+	default = simple
+[color]
+	ui = auto
