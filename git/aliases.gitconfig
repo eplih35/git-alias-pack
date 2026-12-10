@@ -1,0 +1,27 @@
+# Everyday aliases loaded through the include above.
+[alias]
+	st = status -sb
+	co = checkout
+	br = branch
+	sw = switch
+	ci = commit
+	cm = commit -m
+	ca = commit --amend
+	amend = commit --amend --no-edit
+	last = log -1 HEAD --stat
+	lg = log --oneline --graph --decorate --all
+	ll = log --pretty=format:'%C(yellow)%h%Creset %s %C(cyan)(%cr)%Creset' --abbrev-commit
+	unstage = restore --staged
+	undo = reset --soft HEAD~1
+	discard = restore
+	show-files = show --name-only --pretty=format:
+	changed = diff --name-only HEAD
+	stash-list = stash list --date=local
+	wip = !git add -A && git commit -m wip
+	sync = !git pull --rebase && git push
+	push-safe = !bash $HOME/.dotfiles/git-alias-pack/bin/git-safe-push.sh
+	push-lease = !bash $HOME/.dotfiles/git-alias-pack/bin/git-safe-push.sh --force-with-lease
+	push-dry = !bash $HOME/.dotfiles/git-alias-pack/bin/git-safe-push.sh --dry-run
+	cleanup = !git branch --merged | grep -v -e main -e master | xargs -r git branch -d
+	root = rev-parse --show-toplevel
+	recent = for-each-ref --sort=-committerdate --format='%(refname:short) %(committerdate:relative)' refs/heads
